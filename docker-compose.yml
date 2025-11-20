@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  portfolio:
+    build: .
+    container_name: michael-portfolio
+    restart: unless-stopped
+    # We don't strictly need to map ports if NPM is on the same network,
+    # but mapping it locally is good for testing (e.g., localhost:8080)
+    ports:
+      - "8080:80"
+    networks:
+      - nginx-proxy-manager_default
+
+networks:
+  nginx-proxy-manager_default:
+    external: true
